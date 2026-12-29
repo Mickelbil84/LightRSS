@@ -58,7 +58,7 @@ jobs:
             # Note that although we support C++11, MSVC forces us to specify at least C++14
             -   name: Install dependencies
                 run: |
-                    conan install . -s build_type=${{matrix.build_type}} --output-folder=. --build=missing -s compiler.cppstd=14 
+                    conan install . -s build_type=${{matrix.build_type}} --output-folder=. --build=missing -s compiler.cppstd=17
             
             -   name: Configure CMake
                 env:
