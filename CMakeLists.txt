@@ -12,6 +12,10 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
+
 find_package(fmt REQUIRED) # Note that Windows XP needs to use fmt version 4
 find_package(CURL REQUIRED)
 find_package(LibXml2 REQUIRED)
@@ -30,8 +34,10 @@ set(LIGHTRSS_SOURCES_CORE
     ${CMAKE_SOURCE_DIR}/src/core/lrss_parser_atom.cpp
     ${CMAKE_SOURCE_DIR}/src/core/lrss_fetcher.cpp
     ${CMAKE_SOURCE_DIR}/src/core/lrss_structs.cpp
+
+    ${CMAKE_SOURCE_DIR}/src/gui/lrssgui.cpp
 )
-set(LIGHTRSS_LIBRARIES fmt::fmt CURL::libcurl LibXml2::LibXml2)
+set(LIGHTRSS_LIBRARIES fmt::fmt CURL::libcurl LibXml2::LibXml2 Qt5::Widgets)
 
 add_executable(${PROJECT_NAME} src/main.cpp ${LIGHTRSS_SOURCES_CORE})
 target_link_libraries(${PROJECT_NAME} PRIVATE ${LIGHTRSS_LIBRARIES})
